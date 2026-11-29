@@ -78,13 +78,12 @@ elif page == "Pharmaceutical Topics":
     )
 
     st.plotly_chart(fig, use_container_width=True)
-
-
+    
 elif page == "Medicine Sentiment":
 
     st.header("Company-Wise Sentiment Analysis")
 
-    if "company" in df.columns:
+    if "company" in df.columns and "Sentiment" in df.columns:
 
         company_sentiment = pd.crosstab(
             df["company"],
@@ -104,12 +103,8 @@ elif page == "Medicine Sentiment":
         st.plotly_chart(fig, use_container_width=True)
 
     else:
-        st.warning("Company column not found.")
-
-
-elif page == "K-Means Clustering":
-
-    st.header("K-Means Clustering")
+        st.warning("Company or Sentiment column not found.")
+        st.header("K-Means Clustering")
 
     if "Cluster" in df.columns:
 
