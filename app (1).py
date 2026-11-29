@@ -126,24 +126,49 @@ elif page == "K-Means Clustering":
     else:
         st.warning("Cluster column not found.")
 
-elif page == "Temporal Analysis":
 
-    st.header("Monthly Sentiment Trends")
+elif page == "Review & Rating Analysis":
 
-    if "Year_Month" in df.columns:
+    st.header("Review & Rating Analysis")
 
-        monthly = pd.crosstab(
-            df["Year_Month"],
-            df["Sentiment"]
-        )
+    st.subheader("Rating Distribution")
 
-        fig = px.line(
-            monthly,
-            markers=True,
-            title="Monthly Sentiment Trends"
-        )
+    rating_counts = df["rating"].value_counts().sort_index()
 
-        st.plotly_chart(fig, use_container_width=True)
+    fig = px.bar(
+        x=rating_counts.index,
+        y=rating_counts.values,
+        labels={
+            "x": "Rating",
+            "y": "Number of Reviews"
+        },
+        title="Distribution of Patient Ratings"
+    )
+
+    st.plotly_chart(fig, use_container_width=True)
+
+    st.subheader("Sentiment Distribution")
+
+    sentiment_counts = df["Sentiment"].value_counts()
+
+    fig2 = px.pie(
+        values=sentiment_counts.values,
+        names=sentiment_counts.index,
+        title="Overall Sentiment Distribution",
+        hole=0.4
+    )
+
+    st.plotly_chart(fig2, use_container_width=True)
+
+    st.subheader("Rating and Sentiment Comparison")
+
+    comparison = pd.crosstab(
+        df["rating"],
+        df["Sentiment"]
+    )
+
+    st.dataframe(comparison)
+
 
     else:
         st.warning("Date information is unavailable.")
