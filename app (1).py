@@ -79,26 +79,33 @@ elif page == "Pharmaceutical Topics":
 
     st.plotly_chart(fig, use_container_width=True)
 
+
 elif page == "Medicine Sentiment":
 
-    st.header("Medicine-Wise Sentiment")
+    st.header("Company-Wise Sentiment Analysis")
 
-    if "drugName" in df.columns:
+    if "company" in df.columns:
 
-        medicine = pd.crosstab(
-            df["drugName"],
+        company_sentiment = pd.crosstab(
+            df["company"],
             df["Sentiment"]
         )
 
-        st.dataframe(medicine)
+        st.subheader("Company-Wise Sentiment Distribution")
+
+        st.dataframe(company_sentiment)
 
         fig = px.bar(
-            medicine.head(15),
+            company_sentiment,
             barmode="group",
-            title="Medicine-Wise Sentiment"
+            title="Sentiment Analysis by Company"
         )
 
         st.plotly_chart(fig, use_container_width=True)
+
+    else:
+        st.warning("Company column not found.")
+
 
     else:
         st.warning("Medicine name column not found.")
