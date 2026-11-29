@@ -165,9 +165,6 @@ elif page == "Review & Rating Analysis":
     st.dataframe(comparison)
 
 
-    else:
-        st.warning("Date information is unavailable.")
-
 elif page == "Model Evaluation":
 
     st.header("Model Performance")
