@@ -107,9 +107,6 @@ elif page == "Medicine Sentiment":
         st.warning("Company column not found.")
 
 
-    else:
-        st.warning("Medicine name column not found.")
-
 elif page == "K-Means Clustering":
 
     st.header("K-Means Clustering")
