@@ -102,11 +102,13 @@ elif page == "Medicine Sentiment":
 
         st.plotly_chart(fig, use_container_width=True)
 
-    else:
-        st.warning("Company or Sentiment column not found.")
-        st.header("K-Means Clustering")
+elif page == "K-Means Clustering":
+
+    st.header("K-Means Clustering")
 
     if "Cluster" in df.columns:
+
+        st.subheader("Cluster Distribution")
 
         st.write(df["Cluster"].value_counts())
 
@@ -120,49 +122,50 @@ elif page == "Medicine Sentiment":
 
     else:
         st.warning("Cluster column not found.")
+    else:
+        st.warning("Cluster column not found.")
 
 
-elif page == "Review & Rating Analysis":
+elif page == "Temporal Analysis":
 
-    st.header("Review & Rating Analysis")
+    st.header("Temporal Analysis")
 
-    st.subheader("Rating Distribution")
+    date_columns = [
+        col for col in df.columns
+        if "date" in col.lower() or "time" in col.lower()
+    ]
 
-    rating_counts = df["rating"].value_counts().sort_index()
+    if date_columns:
 
-    fig = px.bar(
-        x=rating_counts.index,
-        y=rating_counts.values,
-        labels={
-            "x": "Rating",
-            "y": "Number of Reviews"
-        },
-        title="Distribution of Patient Ratings"
-    )
+        date_col = date_columns[0]
 
-    st.plotly_chart(fig, use_container_width=True)
+        df[date_col] = pd.to_datetime(
+            df[date_col], errors="coerce"
+        )
 
-    st.subheader("Sentiment Distribution")
+        temporal_data = df.dropna(subset=[date_col])
 
-    sentiment_counts = df["Sentiment"].value_counts()
+    if not temporal_data.empty:
 
-    fig2 = px.pie(
-        values=sentiment_counts.values,
-        names=sentiment_counts.index,
-        title="Overall Sentiment Distribution",
-        hole=0.4
-    )
+            temporal_data = temporal_data.sort_values(date_col)
 
-    st.plotly_chart(fig2, use_container_width=True)
+            st.subheader("Reviews Over Time")
 
-    st.subheader("Rating and Sentiment Comparison")
+            daily_reviews = (
+                temporal_data
+                .set_index(date_col)
+                .resample("ME")
+                .size()
+            )
 
-    comparison = pd.crosstab(
-        df["rating"],
-        df["Sentiment"]
-    )
+            st.line_chart(daily_reviews)
 
-    st.dataframe(comparison)
+    else:
+            st.warning("No valid date information found.")
+
+    else:
+        st.warning("Date column not found in dataset.")
+
 
 
 elif page == "Model Evaluation":
