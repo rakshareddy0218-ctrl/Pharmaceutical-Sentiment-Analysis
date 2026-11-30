@@ -81,27 +81,29 @@ elif page == "Pharmaceutical Topics":
 
 elif page == "Medicine Sentiment":
 
-    st.header("Medicine-Wise Sentiment")
+    st.header("Company-Wise Sentiment Analysis")
 
-    if "drugName" in df.columns:
+    company_sentiment = pd.crosstab(
+        df["company"],
+        df["Sentiment"]
+    )
 
-        medicine = pd.crosstab(
-            df["drugName"],
-            df["Sentiment"]
-        )
+    st.subheader("Company Sentiment Distribution")
 
-        st.dataframe(medicine)
+    st.dataframe(company_sentiment)
 
-        fig = px.bar(
-            medicine.head(15),
-            barmode="group",
-            title="Medicine-Wise Sentiment"
-        )
+    fig = px.bar(
+        company_sentiment,
+        barmode="group",
+        title="Company-Wise Sentiment Analysis",
+        labels={
+            "value": "Number of Reviews",
+            "company": "Pharmaceutical Company"
+        }
+    )
 
-        st.plotly_chart(fig, use_container_width=True)
+    st.plotly_chart(fig, use_container_width=True)
 
-    else:
-        st.warning("Medicine name column not found.")
 
 elif page == "K-Means Clustering":
 
