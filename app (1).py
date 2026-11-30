@@ -126,25 +126,36 @@ elif page == "K-Means Clustering":
 
 elif page == "Temporal Analysis":
 
-    st.header("Monthly Sentiment Trends")
+    st.header("Sentiment Analysis by Category")
 
-    if "Year_Month" in df.columns:
+    if "category" in df.columns:
 
-        monthly = pd.crosstab(
-            df["Year_Month"],
+        category_sentiment = pd.crosstab(
+            df["category"],
             df["Sentiment"]
         )
 
-        fig = px.line(
-            monthly,
-            markers=True,
-            title="Monthly Sentiment Trends"
+        st.subheader("Category-Wise Sentiment Trends")
+
+        st.dataframe(category_sentiment)
+
+        fig = px.bar(
+            category_sentiment,
+            barmode="group",
+            title="Sentiment Distribution by Category",
+            labels={
+                "value": "Number of Reviews",
+                "category": "Pharmaceutical Category"
+            }
         )
 
         st.plotly_chart(fig, use_container_width=True)
 
     else:
-        st.warning("Date information is unavailable.")
+        st.error("Category column not found.")
+
+   
+        
 
 elif page == "Model Evaluation":
 
